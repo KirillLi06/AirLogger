@@ -1,0 +1,39 @@
+@model AirLoggerWeb.Models.UserException
+@{
+    ViewData["Title"] = "Редактирование исключения";
+}
+
+<h2>Редактирование записи UserException</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group mb-3">
+                <label asp-for="Message" class="control-label"></label>
+                <input asp-for="Message" class="form-control" />
+                <span asp-validation-for="Message" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="TargetSite" class="control-label"></label>
+                <input asp-for="TargetSite" class="form-control" />
+                <span asp-validation-for="TargetSite" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="dateTimeExc" class="control-label"></label>
+                <input asp-for="dateTimeExc" type="datetime-local" class="form-control" />
+                <span asp-validation-for="dateTimeExc" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IndexForm" class="control-label"></label>
+                <input asp-for="IndexForm" class="form-control" />
+                <span asp-validation-for="IndexForm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Сохранить изменения" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+            </div>
+        </form>
+    </div>
+</div>

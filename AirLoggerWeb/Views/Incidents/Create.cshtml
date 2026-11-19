@@ -1,0 +1,38 @@
+@model AirLoggerWeb.Models.Incident
+@{
+    ViewData["Title"] = "Регистрация инцидента";
+}
+
+<h2>Создание записи Incident</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group mb-3">
+                <label asp-for="IndexForm" class="control-label"></label>
+                <input asp-for="IndexForm" class="form-control" />
+                <span asp-validation-for="IndexForm" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="dateTimeIncident" class="control-label"></label>
+                <input asp-for="dateTimeIncident" type="datetime-local" class="form-control" />
+                <span asp-validation-for="dateTimeIncident" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="ContextIncident" class="control-label"></label>
+                <input asp-for="ContextIncident" class="form-control" />
+                <span asp-validation-for="ContextIncident" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Id_Standart" class="control-label"></label>
+                <select asp-for="Id_Standart" class="form-control" asp-items="ViewBag.Id_Standart"></select>
+                <span asp-validation-for="Id_Standart" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Создать" class="btn btn-success" />
+                <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+@model AirLoggerWeb.Models.Incident
+@{
+    ViewData["Title"] = "Подробности инцидента";
+}
+
+<h2>Подробные сведения об инциденте</h2>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id_Incident)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Id_Incident)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IndexForm)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.IndexForm)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.dateTimeIncident)</dt>
+        <dd class="col-sm-9">@Model.dateTimeIncident.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ContextIncident)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ContextIncident)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Standart)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Standart!.type_Standart)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id_Incident" class="btn btn-primary">Изменить</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>

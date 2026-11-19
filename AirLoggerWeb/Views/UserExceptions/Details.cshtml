@@ -1,0 +1,25 @@
+@model AirLoggerWeb.Models.UserException
+@{
+    ViewData["Title"] = "Подробности исключения";
+}
+
+<h2>Подробные сведения о записи UserException</h2>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Message)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Message)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TargetSite)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.TargetSite)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.dateTimeExc)</dt>
+        <dd class="col-sm-9">@Model.dateTimeExc.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IndexForm)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.IndexForm)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Изменить</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>

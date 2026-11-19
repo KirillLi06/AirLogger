@@ -1,0 +1,27 @@
+@model AirLoggerWeb.Models.Incident
+@{
+    ViewData["Title"] = "Удаление инцидента";
+}
+
+<h2>Удаление записи Incident</h2>
+<h4>Вы действительно хотите удалить данный инцидент?</h4>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id_Incident)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Id_Incident)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IndexForm)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.IndexForm)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.dateTimeIncident)</dt>
+        <dd class="col-sm-9">@Model.dateTimeIncident.ToString("dd.MM.yyyy HH:mm:ss")</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ContextIncident)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.ContextIncident)</dd>
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Standart)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Standart!.type_Standart)</dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id_Incident" />
+        <input type="submit" value="Удалить" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
